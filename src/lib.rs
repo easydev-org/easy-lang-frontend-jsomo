@@ -1,5 +1,10 @@
 //! `jsomo` — a **JavaScript-like** demo frontend (mock). Core subset only; edge features and the
 //! standard library are intentionally dropped. Built on the shared configurable brace parser.
+//! JS stdlib subset: array `.concat`/`.slice`/`.sort`/`.map`/`.filter`/`.reduce`/`.join`/`.indexOf`,
+//! `Math.max/min/abs/pow/floor/ceil/round/trunc`, `Object.keys/values/entries`, `JSON.parse/
+//! stringify`, `Array.from({length}, fn)`/`Array.isArray`/`Array.of`, `Number`, `String`, `Map`/
+//! `Set`, and string helpers; the JS backend's `KeyCmp` compares string handles by content so
+//! `.sort()` matches node.
 #![cfg_attr(target_arch = "wasm32", no_std)]
 extern crate alloc;
 use alloc::vec::Vec;
