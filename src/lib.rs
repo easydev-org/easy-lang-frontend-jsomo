@@ -3,8 +3,8 @@
 #![cfg_attr(target_arch = "wasm32", no_std)]
 extern crate alloc;
 use alloc::vec::Vec;
-use demos_core::{brace, MemoryModel};
-use demos_core::brace::Syntax;
+use easy_frontend_core::{brace, MemoryModel};
+use easy_frontend_core::brace::Syntax;
 use easy_lang_sdk::{easy_lang_plugin, Plugin};
 
 const SYN: Syntax = Syntax {
@@ -13,8 +13,8 @@ const SYN: Syntax = Syntax {
     class_keyword: "class",
     semicolon_optional: true,
     print_builtin: "console.log",
-    types: demos_core::TypeStrategy::Dynamic,
-    generics: demos_core::GenericsStrategy::DynamicMap,
+    types: easy_frontend_core::TypeStrategy::Dynamic,
+    generics: easy_frontend_core::GenericsStrategy::DynamicMap,
     memory: MemoryModel::Dynamic,
     implicit_return: false,
     host_jvm: false,
@@ -32,7 +32,7 @@ impl Plugin for Jsomo {
     fn lower(&self, _s: &str) -> Result<&'static str, &'static str> { Err("jsomo: use lower_program") }
     fn lower_program(&self, src: &str) -> Option<Vec<u8>> {
         let ast = brace::parse(src, &SYN).ok()?;
-        demos_core::emit_program(&ast).ok().and_then(|p| p.encode().ok())
+        easy_frontend_core::emit_program(&ast).ok().and_then(|p| p.encode().ok())
     }
 }
 easy_lang_plugin!(Jsomo);
